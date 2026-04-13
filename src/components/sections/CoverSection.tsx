@@ -12,8 +12,6 @@ export function CoverSection({ id, backgroundImage }: CoverSectionProps) {
           src={backgroundImage}
           alt=""
           className="tilda-cover__img"
-          width={1080}
-          height={1920}
           decoding="async"
           fetchPriority="high"
         />

@@ -8,7 +8,10 @@ export function InvitationCardSection({ id, imageSrc, imageAlt }: InvitationCard
   return (
     <section id={id} className="tilda-invitation">
       <div className="tilda-container">
-        <div className="tilda-invitation__card">
+        <div
+          className="tilda-invitation__card"
+          style={{ border: "4px solid #303e2c" }}
+        >
           <figure className="tilda-invitation__figure">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
