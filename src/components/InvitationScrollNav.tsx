@@ -3,19 +3,15 @@
 import { useEffect, useState } from "react";
 
 type InvitationScrollNavProps = {
-  slideCount: number;
-  slideIds: number[];
+  sectionIds: readonly string[];
 };
 
-export function InvitationScrollNav({
-  slideCount,
-  slideIds
-}: InvitationScrollNavProps) {
+export function InvitationScrollNav({ sectionIds }: InvitationScrollNavProps) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const sections = slideIds
-      .map((id) => document.getElementById(`slide-${id}`))
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
 
     if (sections.length === 0) return;
@@ -25,37 +21,33 @@ export function InvitationScrollNav({
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const id = entry.target.id;
-          const match = /^slide-(\d+)$/.exec(id);
-          if (!match) return;
-          const idx = slideIds.indexOf(Number(match[1]));
+          const idx = sectionIds.indexOf(id);
           if (idx >= 0) setActive(idx);
         });
       },
-      { root: null, rootMargin: "-40% 0px -40% 0px", threshold: 0 }
+      { root: null, rootMargin: "-35% 0px -35% 0px", threshold: 0 }
     );
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [slideIds]);
+  }, [sectionIds]);
 
   const goTo = (index: number) => {
-    const id = slideIds[index];
-    const el = document.getElementById(`slide-${id}`);
-    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const id = sectionIds[index];
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const count = sectionIds.length;
+
   return (
-    <nav
-      className="invitation-nav"
-      aria-label="Быстрый переход между экранами приглашения"
-    >
-      {Array.from({ length: slideCount }, (_, i) => (
+    <nav className="invitation-nav" aria-label="Навигация по разделам страницы">
+      {sectionIds.map((id, i) => (
         <button
-          key={slideIds[i] ?? i}
+          key={id}
           type="button"
           className={`invitation-nav__dot${i === active ? " is-active" : ""}`}
           aria-current={i === active ? "true" : undefined}
-          aria-label={`Экран ${i + 1} из ${slideCount}`}
+          aria-label={`Раздел ${i + 1} из ${count}`}
           onClick={() => goTo(i)}
         />
       ))}

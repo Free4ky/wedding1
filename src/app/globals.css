@@ -3,9 +3,10 @@
   --invite-bg-top: #faf6f1;
   --invite-bg-mid: #f3ebe2;
   --invite-bg-bottom: #faf8f4;
-  --invite-vignette: rgba(62, 48, 42, 0.12);
-  --invite-nav-dot: rgba(90, 72, 64, 0.25);
-  --invite-nav-active: #8b6b5c;
+  --text: #2a2420;
+  --muted: rgba(42, 36, 32, 0.72);
+  --nav-dot: rgba(90, 72, 64, 0.28);
+  --nav-active: #8b6b5c;
 }
 
 * {
@@ -14,13 +15,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
-}
-
-@media (min-width: 768px) {
-  html {
-    scroll-snap-type: y mandatory;
-  }
 }
 
 html,
@@ -29,10 +23,8 @@ body {
   padding: 0;
   width: 100%;
   min-height: 100%;
-  background:
-    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(255, 240, 230, 0.9), transparent 55%),
-    radial-gradient(ellipse 90% 60% at 100% 30%, rgba(230, 236, 255, 0.35), transparent 50%),
-    linear-gradient(180deg, var(--invite-bg-top) 0%, var(--invite-bg-mid) 45%, var(--invite-bg-bottom) 100%);
+  background: linear-gradient(180deg, var(--invite-bg-top) 0%, var(--invite-bg-mid) 50%, var(--invite-bg-bottom) 100%);
+  color: var(--text);
   font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -54,9 +46,11 @@ body {
   border: 0;
 }
 
+code {
+  font-size: 0.9em;
+}
+
 .page {
-  display: flex;
-  flex-direction: column;
   min-height: 100%;
   position: relative;
 }
@@ -65,114 +59,333 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
+.tilda-container {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ——— Навигация точками (как у многих шаблонов Tilda) ——— */
 .invitation-nav {
   position: fixed;
   right: max(10px, env(safe-area-inset-right));
   top: 50%;
   transform: translateY(-50%);
-  z-index: 30;
+  z-index: 50;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .invitation-nav__dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   padding: 0;
-  border: 1px solid var(--invite-nav-dot);
+  border: 1px solid var(--nav-dot);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.85);
   cursor: pointer;
   transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .invitation-nav__dot:hover {
   border-color: rgba(139, 107, 92, 0.55);
-  transform: scale(1.15);
 }
 
 .invitation-nav__dot.is-active {
-  transform: scale(1.4);
-  background: var(--invite-nav-active);
-  border-color: var(--invite-nav-active);
-  box-shadow: 0 0 0 3px rgba(139, 107, 92, 0.2);
+  transform: scale(1.45);
+  background: var(--nav-active);
+  border-color: var(--nav-active);
 }
 
-.photo-section {
-  width: 100%;
-  min-height: 100svh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+/* ——— Block 1: cover (аналог t-cover) ——— */
+.tilda-cover {
   position: relative;
+  min-height: 100svh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
-    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  text-align: center;
+  color: #fff;
 }
 
-@media (max-width: 767px) {
-  .photo-section {
-    min-height: 100dvh;
+.tilda-cover__carrier {
+  position: absolute;
+  inset: 0;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.tilda-cover__filter {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(212, 181, 164, 0.45),
+    rgba(214, 144, 107, 0.82)
+  );
+  pointer-events: none;
+}
+
+.tilda-cover__inner {
+  position: relative;
+  z-index: 1;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(48px, env(safe-area-inset-bottom));
+  max-width: 640px;
+}
+
+.tilda-cover__names {
+  margin: 0 0 12px;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tilda-cover__title {
+  margin: 0 0 16px;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.15;
+}
+
+.tilda-cover__date {
+  margin: 0;
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+  opacity: 0.95;
+}
+
+.tilda-cover__arrow {
+  position: absolute;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.92);
+  animation: tilda-arrow 2.2s ease-in-out infinite;
+}
+
+@keyframes tilda-arrow {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateX(-50%) translateY(8px);
+    opacity: 1;
   }
 }
 
-.photo-frame {
+/* ——— Block 2: intro (аналог T022) ——— */
+.tilda-intro {
+  padding: 44px 0 52px;
+}
+
+.tilda-intro__text {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.tilda-intro__text p {
+  margin: 0 0 1rem;
+}
+
+.tilda-intro__text p:last-child {
+  margin-bottom: 0;
+}
+
+/* ——— Block 3: карточка приглашения / расписание (аналог t174) ——— */
+.tilda-invitation {
   position: relative;
+  padding: 36px 0 48px;
+}
+
+.tilda-invitation__bg {
+  display: none;
+}
+
+.tilda-invitation__card {
+  margin: 0 auto;
+  max-width: 620px;
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 2px;
+  box-shadow: 0 18px 48px rgba(62, 48, 42, 0.08);
+  padding: 40px 28px 44px;
+  text-align: center;
+}
+
+.tilda-invitation__overline {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tilda-invitation__date-title {
+  margin: 0 0 24px;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+.tilda-invitation__schedule {
+  text-align: center;
+  line-height: 1.65;
+  font-size: 0.98rem;
+}
+
+.tilda-invitation__figure {
+  margin: 0;
+}
+
+.tilda-invitation__img {
+  display: block;
   width: 100%;
-  max-width: min(100%, 520px);
-  height: min(92svh, 100%);
+  height: auto;
+  vertical-align: middle;
+}
+
+/* ——— Block 4: дресс-код / визуальный макет (только изображение) ——— */
+.tilda-dress {
+  padding: 24px 0 40px;
+  text-align: center;
+}
+
+.tilda-dress--image-only {
+  padding: 16px 0 32px;
+}
+
+.tilda-dress__img-wrap {
+  max-width: 520px;
   margin: 0 auto;
 }
 
-@media (min-width: 1024px) {
-  .photo-frame {
-    max-width: min(92vw, 560px);
-    height: min(88svh, 100%);
-  }
-}
-
-.photo {
+.tilda-dress__img {
   width: 100%;
-  height: 100%;
+  height: auto;
   display: block;
-  object-fit: contain;
-  object-position: center;
-  filter: drop-shadow(0 12px 28px rgba(62, 48, 42, 0.08));
 }
 
-.focus-fade-overlay {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  background:
-    linear-gradient(
-      to bottom,
-      var(--invite-vignette) 0%,
-      rgba(250, 246, 241, 0) 24%
-    ),
-    linear-gradient(
-      to top,
-      var(--invite-vignette) 0%,
-      rgba(250, 246, 241, 0) 24%
-    );
+/* ——— Полноширинные макета между блоками (как галерея на Tilda) ——— */
+.tilda-image-break {
+  padding: 0;
+  background: #f0e8e2;
+}
+
+.tilda-image-break__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+/* ——— Форма (аналог T704) ——— */
+.tilda-rsvp {
+  padding: 64px 0 48px;
+}
+
+.tilda-rsvp__inner {
+  text-align: center;
+}
+
+.tilda-rsvp__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.tilda-rsvp__subtitle {
+  margin: 0 auto 32px;
+  max-width: 420px;
+  font-size: 1.05rem;
+}
+
+.tilda-rsvp__hint {
+  margin: 0 auto 24px;
+  max-width: 480px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.tilda-form {
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tilda-form__field {
+  display: block;
+  width: 100%;
+}
+
+.tilda-form__select,
+.tilda-form__input {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 1rem;
+  color: #111;
+  border: 1px solid #1a1a1a;
+  border-radius: 0;
+  background: #fff;
+}
+
+.tilda-form__submit {
+  margin-top: 8px;
+  padding: 14px 24px;
+  font: inherit;
+  font-size: 1rem;
+  color: #fff;
+  background: #111;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.tilda-form__submit:hover {
+  opacity: 0.92;
+}
+
+/* ——— Контакты (аналог T004) ——— */
+.tilda-contacts {
+  padding: 12px 0 120px;
+  text-align: center;
+}
+
+.tilda-contacts__intro {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.tilda-contacts__line {
+  margin: 0 0 6px;
+  font-size: 1rem;
 }
 
 @media (max-width: 767px) {
-  html {
-    scroll-snap-type: y proximity;
+  .tilda-cover {
+    min-height: 100dvh;
   }
 
   .invitation-nav {
     right: max(6px, env(safe-area-inset-right));
-    gap: 7px;
   }
 
   .invitation-nav__dot {
@@ -180,25 +393,18 @@ body {
     height: 6px;
   }
 
-  .focus-fade-overlay {
-    background:
-      linear-gradient(
-        to bottom,
-        rgba(62, 48, 42, 0.1) 0%,
-        rgba(250, 246, 241, 0) 18%
-      ),
-      linear-gradient(
-        to top,
-        rgba(62, 48, 42, 0.1) 0%,
-        rgba(250, 246, 241, 0) 18%
-      );
+  .tilda-invitation__card {
+    padding: 32px 18px 36px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-    scroll-snap-type: none;
+  }
+
+  .tilda-cover__arrow {
+    animation: none;
   }
 
   .invitation-nav__dot {
