@@ -1,30 +1,22 @@
 type CoverSectionProps = {
   id: string;
-  coupleNames: string;
-  title: string;
-  dateLine: string;
   backgroundImage: string;
 };
 
-export function CoverSection({
-  id,
-  coupleNames,
-  title,
-  dateLine,
-  backgroundImage
-}: CoverSectionProps) {
+export function CoverSection({ id, backgroundImage }: CoverSectionProps) {
   return (
     <section id={id} className="tilda-cover">
-      <div
-        className="tilda-cover__carrier"
-        style={{ backgroundImage: `url('${backgroundImage}')` }}
-        aria-hidden="true"
-      />
-      <div className="tilda-cover__filter" aria-hidden="true" />
-      <div className="tilda-cover__inner">
-        <p className="tilda-cover__names">{coupleNames}</p>
-        <h1 className="tilda-cover__title">{title}</h1>
-        <p className="tilda-cover__date">{dateLine}</p>
+      <div className="tilda-cover__frame">
+        {/* eslint-disable-next-line @next/next/no-img-element -- полноэкранный макет */}
+        <img
+          src={backgroundImage}
+          alt=""
+          className="tilda-cover__img"
+          width={1080}
+          height={1920}
+          decoding="async"
+          fetchPriority="high"
+        />
       </div>
       <div className="tilda-cover__arrow" aria-hidden="true">
         <svg
